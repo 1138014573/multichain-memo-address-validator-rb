@@ -1,0 +1,22 @@
+name: Build RubyGem
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - name: Run tests
+        run: ruby test/test_validator.rb
+      - name: Build gem
+        run: gem build multichain_memo_address_validator.gemspec
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rubygem
+          path: multichain_memo_address_validator-0.1.0.gem
